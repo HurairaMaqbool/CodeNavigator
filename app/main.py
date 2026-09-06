@@ -386,6 +386,8 @@ class MetricsAuthMiddleware(BaseHTTPMiddleware):
             and settings.PROTECT_METRICS
         ):
             from app.platform.api_keys import resolve_api_key
+import utils.transport
+import utils.session
             key = request.headers.get("X-API-Key", "")
             if resolve_api_key(key) is None:
                 return JSONResponse(
